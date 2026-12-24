@@ -8,25 +8,16 @@
  *   3. 在下面 POSTS 数组顶部加一条记录
  *
  * 字段说明：
- *   id      —— 文章唯一标识，用于 URL（如 ?p=hello-peak），英文短横线即可
+ *   id      —— 文章唯一标识，用于 URL（如 ?p=last-camera），英文短横线即可
  *   title   —— 文章标题（会显示在列表和详情页）
  *   date    —— 发布日期，格式 YYYY.MM.DD
  *   summary —— 一句话摘要，显示在列表卡片上
  *   cover   —— 封面图路径（可选，留空字符串 "" 则不显示封面）
- *   file    —— 文章 HTML 文件路径（相对网站根目录，如 /posts/hello-peak.html）
+ *   file    —— 文章 HTML 文件路径（相对网站根目录，如 /posts/last-camera.html）
  *   tags    —— 标签数组（可选，如 ["记录", "城市"]）
  * ----------------------------------------------------------------------------
  */
 window.PEAKPARK_POSTS = [
-  {
-    id: "hello-peak",
-    title: "HELLO, PEAK",
-    date: "2026.08.06",
-    summary: "站点博客上线。记录、观察、留存。",
-    cover: "/posts/images/hello-peak-cover.svg",
-    file: "/posts/hello-peak.html",
-    tags: ["公告", "站点"]
-  },
   {
     id: "last-camera",
     title: "这可能是我最后一台相机了",
