@@ -23,11 +23,6 @@
     });
   }
 
-  var list = document.querySelector(".post-list");
-  var empty = document.querySelector(".post-empty");
-  var count = document.querySelector(".blog-count");
-  var skeleton = document.querySelector(".post-card--skeleton");
-
   function escapeHTML(text) {
     return String(text).replace(/[&<>"']/g, function (ch) {
       return {
@@ -46,7 +41,12 @@
   }
 
   function renderList() {
+    var list = document.querySelector(".post-list");
+    var empty = document.querySelector(".post-empty");
+    var count = document.querySelector(".blog-count");
+    var skeleton = document.querySelector(".post-card--skeleton");
     var POSTS = sortedPosts();
+
     if (skeleton) skeleton.remove();
 
     if (!POSTS.length) {
