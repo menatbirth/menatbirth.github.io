@@ -1002,6 +1002,10 @@ a {
 }
 
 /* Section headings: clearer hierarchy, terminal markdown flavor */
+.post-body {
+  counter-reset: post-h2;
+}
+
 .post-body h2 {
   margin: 2.4em 0 1em;
   padding-bottom: 10px;
@@ -1011,7 +1015,8 @@ a {
 }
 
 .post-body h2::before {
-  content: "## ";
+  counter-increment: post-h2;
+  content: "## " counter(post-h2, decimal-leading-zero) " ";
   color: var(--dim);
 }
 
