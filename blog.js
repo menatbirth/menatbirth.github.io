@@ -1,14 +1,27 @@
 /**
  * PEAKPARK / BLOG LIST RENDERER
- * 读取 posts.js 中的 window.PEAKPARK_POSTS，渲染文章列表。
- * 支持通过 URL 参数 ?p=文章id 直接打开文章。
+ * 动态加载 posts.js（带时间戳参数，绕过浏览器/CDN 缓存），
+ * 渲染文章列表。支持通过 URL 参数 ?p=文章id 直接打开文章。
+ *
+ * 文章更新可见性机制：
+ *   - posts.js 每次页面打开都重新拉取，新文章立刻上架
+ *   - 文章链接自动附加 ?v=版本（updated 或 date），修改文章时
+ *     在 posts.js 对应条目加/改 updated 字段即可让读者看到新版
  */
 (function () {
   "use strict";
 
-  var POSTS = (window.PEAKPARK_POSTS || []).slice().sort(function (a, b) {
-    return b.date < a.date ? -1 : b.date > a.date ? 1 : 0;
-  });
+  var script = document.createElement("script");
+  script.src = "/posts.js?t=" + Date.now();
+  script.onload = renderList;
+  script.onerror = renderList;
+  document.head.appendChild(script);
+
+  function sortedPosts() {
+    return (window.PEAKPARK_POSTS || []).slice().sort(function (a, b) {
+      return b.date < a.date ? -1 : b.date > a.date ? 1 : 0;
+    });
+  }
 
   var list = document.querySelector(".post-list");
   var empty = document.querySelector(".post-empty");
@@ -27,7 +40,13 @@
     });
   }
 
+  // 文章版本号：updated 优先，否则用发布日期；点号去掉作 URL 参数
+  function versionOf(post) {
+    return String(post.updated || post.date || "").replace(/\./g, "");
+  }
+
   function renderList() {
+    var POSTS = sortedPosts();
     if (skeleton) skeleton.remove();
 
     if (!POSTS.length) {
@@ -42,9 +61,13 @@
     }
 
     var html = POSTS.map(function (post) {
+      var v = versionOf(post);
+      var file = escapeHTML(post.file) + "?v=" + escapeHTML(v);
+
       var cover = post.cover && post.cover.trim()
         ? '<img class="post-cover" src="' +
           escapeHTML(post.cover) +
+          "?v=" + escapeHTML(v) +
           '" alt="" loading="lazy" />'
         : "";
 
@@ -57,7 +80,7 @@
       return (
         '<article class="post-card">' +
         '<a class="post-card-link" href="' +
-        escapeHTML(post.file) +
+        file +
         '">' +
         cover +
         '<div class="post-meta">' +
@@ -80,6 +103,4 @@
 
     if (list) list.innerHTML = html;
   }
-
-  document.addEventListener("DOMContentLoaded", renderList);
 })();
