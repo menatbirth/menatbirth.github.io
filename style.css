@@ -1016,7 +1016,7 @@ a {
 
 .post-body h2::before {
   counter-increment: post-h2;
-  content: "## " counter(post-h2, decimal-leading-zero) " ";
+  content: counter(post-h2, decimal-leading-zero) " ";
   color: var(--dim);
 }
 
