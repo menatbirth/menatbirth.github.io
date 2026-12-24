@@ -26,6 +26,15 @@ window.PEAKPARK_POSTS = [
     cover: "/posts/images/camera-last/cam-29.jpg",
     file: "/posts/last-camera.html",
     tags: ["摄影", "器材"]
+  },
+  {
+    id: "z4-e86",
+    title: "买了全球只有一万多台的跑车",
+    date: "2026.01.31",
+    summary: "一台17岁的宝马Z4 E86，和它陪我度过的2025。",
+    cover: "/posts/images/z4-e86/car-01.jpg",
+    file: "/posts/z4-e86.html",
+    tags: ["汽车", "记录"]
   }
 
   // 新增文章在这里上方添加，最新的放最上面
