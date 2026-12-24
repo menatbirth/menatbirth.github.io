@@ -19,6 +19,15 @@
  */
 window.PEAKPARK_POSTS = [
   {
+    id: "titan-v",
+    title: "2999美元的显卡，1500元下车",
+    date: "2026.10.01",
+    summary: "十年前的老卡皇TITAN V，如今千元就能请进机箱。",
+    cover: "/posts/images/titan-v/gpu-02.jpg",
+    file: "/posts/titan-v.html",
+    tags: ["硬件", "数码"]
+  },
+  {
     id: "last-camera",
     title: "这可能是我最后一台相机了",
     date: "2026.04.18",
