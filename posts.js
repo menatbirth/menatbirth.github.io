@@ -22,10 +22,10 @@ window.PEAKPARK_POSTS = [
     id: "last-camera",
     title: "这可能是我最后一台相机了",
     date: "2026.04.18",
-    summary: "从D5300到尼康Df，一个器材党的换机编年史。（搬运自公众号「Disenchant」）",
+    summary: "从D5300到尼康Df，一个器材党的换机编年史。",
     cover: "/posts/images/camera-last/cam-29.jpg",
     file: "/posts/last-camera.html",
-    tags: ["摄影", "器材", "转载"]
+    tags: ["摄影", "器材"]
   }
 
   // 新增文章在这里上方添加，最新的放最上面
