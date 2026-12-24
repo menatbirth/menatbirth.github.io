@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  PEAKPARK / 文章模板
+  ----------------------------------------------------------------------------
+  使用方法：
+    1. 复制本文件为 posts/你的文章名.html
+    2. 修改下面的 <title>、日期、标题、标签、正文内容
+    3. 在 posts.js 的 POSTS 数组顶部加一条对应记录
+    4. 图片放到 posts/images/ 目录，用 /posts/images/xxx.jpg 引用
+  ----------------------------------------------------------------------------
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>文章标题 / Peakpark</title>
+    <link href="/style.css?v=6" rel="stylesheet" />
+    <script src="/theme.js?v=5"></script>
+  </head>
+  <body class="content-page post-detail-page">
+    <div class="theme-keys theme-keys--floating" role="group" aria-label="Display theme">
+      <button class="theme-key" type="button" data-theme-choice="light" aria-pressed="false">LIGHT</button>
+      <button class="theme-key" type="button" data-theme-choice="dark" aria-pressed="true">DARK</button>
+    </div>
+
+    <main class="content-shell post-detail">
+      <p class="content-kicker">PEAKPARK / BLOG</p>
+      <hr />
+
+      <p class="post-detail-date">2026.08.06</p>
+      <h1 class="post-detail-title">文章标题</h1>
+      <div class="post-detail-tags">
+        <span class="post-tag">标签</span>
+      </div>
+
+      <hr class="post-detail-divider" />
+
+      <!-- 正文从这里开始 -->
+      <div class="post-body">
+        <p>
+          在这里写正文。每段用一个 &lt;p&gt; 标签包裹。
+          支持中英文混排，保持简短有力。
+        </p>
+
+        <p>
+          插入图片示例：
+        </p>
+        <figure class="post-figure">
+          <img src="/posts/images/example.jpg" alt="图片描述" loading="lazy" />
+          <figcaption>图片说明文字（可选）</figcaption>
+        </figure>
+
+        <h2>小标题</h2>
+        <p>
+          继续写正文。段落之间空一行。
+        </p>
+
+        <blockquote>
+          引用文字可以放在这里。
+        </blockquote>
+
+        <ul>
+          <li>列表项一</li>
+          <li>列表项二</li>
+        </ul>
+
+        <pre><code>代码块用 pre + code 包裹</code></pre>
+      </div>
+      <!-- 正文到这里结束 -->
+
+      <hr class="post-detail-divider" />
+
+      <a class="back-link" href="/page_blog.html">&lt; RETURN TO BLOG</a>
+    </main>
+  </body>
+</html>
