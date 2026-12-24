@@ -35,6 +35,15 @@ window.PEAKPARK_POSTS = [
     cover: "/posts/images/z4-e86/car-01.jpg",
     file: "/posts/z4-e86.html",
     tags: ["汽车", "记录"]
+  },
+  {
+    id: "kl-39h",
+    title: "吉隆坡39小时",
+    date: "2025.03.12",
+    summary: "为GreenDay飞了趟吉隆坡，39小时极速南洋纪行。",
+    cover: "/posts/images/kl-39h/kl-20.jpg",
+    file: "/posts/kl-39h.html",
+    tags: ["旅行", "马来西亚"]
   }
 
   // 新增文章在这里上方添加，最新的放最上面
