@@ -64,6 +64,15 @@ window.PEAKPARK_POSTS = [
     cover: "/posts/images/kl-39h/kl-20.jpg",
     file: "/posts/kl-39h.html",
     tags: ["旅行", "马来西亚"]
+  },
+  {
+    id: "beijing-2025",
+    title: "北京我来啦",
+    date: "2025.02.03",
+    summary: "清单里北京景点断崖式领先，于是有了这篇超长流水账。",
+    cover: "/posts/images/beijing-2025/bj-78.jpg",
+    file: "/posts/beijing-2025.html",
+    tags: ["旅行", "北京"]
   }
 
   // 新增文章在这里上方添加，最新的放最上面
