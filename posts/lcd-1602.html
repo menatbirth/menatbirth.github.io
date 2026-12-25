@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Peakpark：把六年前复刻的 1602 演示盒升级成 2.0 版。" />
+    <title>横跨 6 年的 DIY 项目 / Peakpark</title>
+    <link href="/style.css?v=11" rel="stylesheet" />
+    <script src="/theme.js?v=5"></script>
+  </head>
+  <body class="content-page post-detail-page">
+    <div class="theme-keys theme-keys--floating" role="group" aria-label="Display theme">
+      <button class="theme-key" type="button" data-theme-choice="light" aria-pressed="false">LIGHT</button>
+      <button class="theme-key" type="button" data-theme-choice="dark" aria-pressed="true">DARK</button>
+    </div>
+
+    <main class="content-shell post-detail">
+      <p class="content-kicker">PEAKPARK / BLOG</p>
+      <hr />
+
+      <p class="post-detail-date">2026.12.02</p>
+      <h1 class="post-detail-title">横跨 6 年的 DIY 项目</h1>
+      <div class="post-detail-tags">
+        <span class="post-tag">DIY</span>
+        <span class="post-tag">硬件</span>
+      </div>
+
+      <hr class="post-detail-divider" />
+
+      <div class="post-body">
+        <p>
+          图中间这块是经典 1602 屏，名字由来很简单：一行 16 个字符、一共 2 行。从上世纪 80 年代起，这类小屏幕就被装进各式各样的电子产品里。
+        </p>
+
+        <figure class="post-figure">
+          <img src="/posts/images/lcd-1602/lcd-01.jpg" alt="1602 BOX 成品面板特写" loading="lazy" />
+        </figure>
+
+        <p>
+          大概2020年的时候，我在B站看到了搬运自The 8-Bit Guy的视频《How a Character LCD Works》。视频里做了一个 1602 演示盒，用来演示字符屏的原理。
+        </p>
+
+        <p>
+          有趣的是，这个盒子中没有芯片和屏幕通信，所有数据、指令，全靠底下的拨动开关手动输入。
+        </p>
+
+        <p>
+          项目本身并不难，所以看完视频，我马上买来了外壳和开关，复刻了这个项目。
+        </p>
+
+        <div class="post-figure-row post-figure-row--2">
+          <figure class="post-figure">
+            <img src="/posts/images/lcd-1602/lcd-02.jpg" alt="2017 原版 / 2020 复刻 1.0 / 2026 复刻 2.0 版本演进" loading="lazy" />
+          </figure>
+          <figure class="post-figure">
+            <img src="/posts/images/lcd-1602/lcd-03.jpg" alt="2017 原版与复刻 1.0 版内部电路对比" loading="lazy" />
+          </figure>
+        </div>
+
+        <p>
+          完成后，屏幕可以正常点亮，指令也能正确识别，唯一的问题是有时按一下按键，屏幕上会跳出好几个字符。
+        </p>
+
+        <figure class="post-figure">
+          <img src="/posts/images/lcd-1602/lcd-06.jpg" alt="1602 BOX 点亮演示" loading="lazy" />
+        </figure>
+
+        <p>
+          这是机械按键的抖动导致的。按键在按下或松开的瞬间，内部触点可能会发生多次短暂的接通和断开。虽然只按了一次，但在屏幕看来，可能已经收到了好几次操作指令。
+        </p>
+
+        <p>
+          原版视频中使用了RC电路进行消抖。但可能是我买的按键不太一样，在尝试了各种电容和电阻的组合后，始终没能彻底解决这个问题。不过手稳一点，多操作几次，倒也还能把想要的字符打出来。
+        </p>
+
+        <p>
+          最近翻箱倒柜找东西的时候又看到了这个盒子，于是打算升级一下。
+        </p>
+
+        <p>
+          首先是按键消抖，我放弃了纯RC电路的方式，加入了一颗74HC14。相比于单纯使用RC电路，这种方案可以将缓慢变化的电压信号重新整形为数字信号。这下不管怎么按都只会触发一次了。唯一的缺陷就是芯片的加入让这套系统不那么纯粹了。
+        </p>
+
+        <figure class="post-figure">
+          <img src="/posts/images/lcd-1602/lcd-04.jpg" alt="去抖电路原理搭建" loading="lazy" />
+        </figure>
+
+        <p>
+          在这个时隔多年的史诗级更新中，我还使用纯色硅胶线、接线端子和铜丝代替了原先纵横交错的杜邦线，并在线路交错的地方使用热缩管进行绝缘保护。原先略显廉价的圆孔电源接口也换成了金属的航插。
+        </p>
+
+        <p>
+          为了让排线不再交错，还把拨动开关的排列改成了左0右7（虽然左7右0更符合“传统”）。<br />
+          我还设计了一套面板水贴，标注了各个开关对应的引脚及功能，对面板颜值提升不少。
+        </p>
+
+        <figure class="post-figure">
+          <img src="/posts/images/lcd-1602/lcd-05.jpg" alt="制作细节：航空插头、按键消抖、面板水贴、铜接线端子" loading="lazy" />
+        </figure>
+
+        <p>
+          最后，这都AI时代了，怎么能不蹭一下热度呢？我让AI制作了一个网页，只需要填写文字，下方就会显示相应的操作顺序，不需要每次都翻数据手册。
+        </p>
+
+        <figure class="post-figure">
+          <img src="/posts/images/lcd-1602/lcd-07.jpg" alt="1602 BOX 网页指南" loading="lazy" />
+        </figure>
+
+        <p>
+          至此，原本一个下午就能完成的项目，在历经六年之后，终于有了让我满意的成果，看着还挺酷的。
+        </p>
+
+        <figure class="post-figure">
+          <img src="/posts/images/lcd-1602/lcd-08.jpg" alt="1602 BOX：关于 1602 一共有这些特点" loading="lazy" />
+        </figure>
+
+        <p class="post-grid-caption">本内容同步发布于微信公众号<a href="https://mp.weixin.qq.com/s/pp89FvgZFNbvPDybj4SeUw" target="_blank" rel="noopener">「Disenchant」</a>。</p>
+      </div>
+
+      <hr class="post-detail-divider" />
+
+      <a class="back-link" href="/page_blog.html">&lt; RETURN TO BLOG</a>
+    </main>
+  </body>
+</html>

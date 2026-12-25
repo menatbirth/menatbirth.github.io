@@ -21,6 +21,15 @@
  */
 window.PEAKPARK_POSTS = [
   {
+    id: "lcd-1602",
+    title: "横跨 6 年的 DIY 项目",
+    date: "2026.12.02",
+    summary: "给六年前的 1602 演示盒做一次史诗级 2.0 升级。",
+    cover: "/posts/images/lcd-1602/lcd-01.jpg",
+    file: "/posts/lcd-1602.html",
+    tags: ["DIY", "硬件"]
+  },
+  {
     id: "titan-v",
     title: "2999美元的显卡，1500元下车",
     date: "2026.10.01",
