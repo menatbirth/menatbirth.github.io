@@ -83,7 +83,7 @@ a {
   z-index: 2;
   display: flex;
   min-height: 100svh;
-  width: min(960px, 100%);
+  width: 100%;
   padding: clamp(20px, 4vw, 48px);
   flex-direction: column;
 }
