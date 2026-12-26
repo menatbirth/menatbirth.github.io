@@ -38,7 +38,11 @@
         ${themeButton('light',t('浅色','Light'),'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0')}
         ${themeButton('dark',t('深色','Dark'),'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z')}
       </div>
-    <button id="pp-language">${t('English','简体中文')}</button></div></header>`);
+      <button id="pp-language" title="${t('切换至 English','Switch to Simplified Chinese')}" aria-label="${t('切换至英语','Switch to Simplified Chinese')}">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+        </svg>${t('EN','ZH')}
+      </button></div></header>`);
   $('#pp-language').onclick=()=>{
     const lang=t('en','zh');
     try {localStorage.setItem('pp-lang',lang);} catch {}
