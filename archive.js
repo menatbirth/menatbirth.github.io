@@ -1,0 +1,89 @@
+(() => {
+  const $ = selector => document.querySelector(selector);
+  const path = location.pathname;
+  const posts = [...(window.PEAKPARK_POSTS || [])].sort((a,b)=>b.date.localeCompare(a.date));
+  const current = posts.find(p=>p.file===path);
+  const section = path.match(/page_(\w+)\.html/)?.[1];
+  const params = new URLSearchParams(location.search);
+  let en = params.get('lang')==='en';
+  try { if (!params.has('lang')) en = localStorage.getItem('pp-lang')==='en'; } catch {}
+  const t = (zh,english)=>en?english:zh;
+  const labels = {car:t('汽车','Cars'),photo:t('影像','Photos'),lab:t('实验室','Lab'),
+    travel:t('旅行','Travel'),music:t('音乐','Music'),ticket:t('票据','Tickets')};
+  const esc = value => String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;')
+    .replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const version = p => '?v='+encodeURIComponent((p.updated||p.date).replaceAll('.',''));
+  const link = (url,text)=>'<a href="'+esc(url)+'">'+esc(text)+'</a>';
+  const topic = key => link(['lab','travel'].includes(key)?'/index.html#'+key:'/page_'+key+'.html',labels[key]);
+  const title = p => en && p.en?.title || p.title;
+  const row = p => `<a class="entry" href="${esc(p.file+version(p))}">
+    ${p.cover?'<img loading="lazy" alt="" src="'+esc(p.cover+version(p))+'">':''}
+    <span><time>${esc(p.date)}</time><strong>${esc(title(p))}</strong>
+    ${esc(en && p.en?.summary || p.summary)}${en?'<small>Chinese original</small>':''}</span></a>`;
+  const home = $('#portal');
+  const blog = link('/page_blog.html',t('全部文章','Articles'));
+  const heading = (a,b)=>'<h2>'+t(a,b)+'</h2>';
+  const notice = window.PEAKPARK_POSTS?t('暂无记录','No records'):t('目录加载失败，请刷新','Archive unavailable. Reload to retry.');
+  document.documentElement.lang=t('zh-CN','en');
+  document.body.insertAdjacentHTML('afterbegin',`<header class="pp bar"><nav>
+    ${link('/index.html','PEAKPARK')} · ${Object.keys(labels).map(topic).join('')} ${blog}</nav>
+    <div class="tools">${home?'<button data-theme-choice="light">'+t('浅色','Light')+'</button><button data-theme-choice="dark">'+t('深色','Dark')+'</button>':''}
+    <button id="pp-language">${t('English','简体中文')}</button></div></header>`);
+  $('#pp-language').onclick=()=>{
+    const lang=t('en','zh');
+    try {localStorage.setItem('pp-lang',lang);} catch {}
+    params.set('lang',lang);
+    location.search=params.toString();
+  };
+  function renderHome(){
+    const key=location.hash.slice(1);
+    const byTopic=k=>posts.filter(p=>p.sections?.includes(k));
+    const years=[...new Set(posts.map(p=>p.date.slice(0,4)))];
+    const filter=Object.hasOwn(labels,key)?labels[key]:years.includes(key)?key:'';
+    const list=!filter?posts:years.includes(key)?posts.filter(p=>p.date.startsWith(key)):byTopic(key);
+    const pick=posts.find(p=>p.cover && !list.includes(p))||posts.find(p=>p.id==='last-camera')||posts[0];
+    home.className='pp';
+    home.innerHTML=`<h1>PEAKPARK</h1><small>PEAK 01　/　${t('个人观测档案站','Personal Observation Archive')}</small>
+      <div class="grid"><aside>${heading('按主题','Topics')}${link('#all',t('全部','All')+' · '+posts.length)}
+      ${Object.keys(labels).map(k=>link('#'+k,labels[k]+' · '+byTopic(k).length)).join('')}
+      <br>${heading('年份','Years')}${years.map(y=>link('#'+y,y)).join('')}</aside>
+      <section class="feed">${heading(filter||'近期更新',filter||'Latest')}${list.map(row).join('')||notice}<p>${blog}</p></section>
+      <aside>${heading('档案选读','From the archive')}${pick?
+        '<a href="'+esc(pick.file+version(pick))+'">'+(pick.cover?'<img class="cover" alt="" src="'+esc(pick.cover)+'">':'')+esc(title(pick))+'</a>':''}
+      <br>${heading('关于本站','About')}<p>${t('这里收录我的硬件实验、用车经历、旅行和摄影记录。','Notes on my hardware experiments, cars, journeys and photography.')}</p>
+      ${link('/terminal.html',t('旧版终端','Classic terminal'))}</aside></div>`;
+    document.title='PEAKPARK · '+(filter||t('个人观测站','Observation station'));
+  }
+  if(home){renderHome();window.addEventListener('hashchange',renderHome);return;}
+  function set(selector,value){if($(selector)) $(selector).textContent=value;}
+  set('[data-theme-choice="light"]',t('浅色','Light'));
+  set('[data-theme-choice="dark"]',t('深色','Dark'));
+  set('.back-link, .music-nav a',current?t('← 全部文章','← Articles'):t('← 首页','← Home'));
+  set('.content-kicker','PEAKPARK / '+(labels[section]||t('文章','Articles')));
+  if(section==='blog'){
+    const requested=posts.find(p=>p.id===params.get('p'));
+    if(requested){location.replace(requested.file+version(requested));return;}
+    set('.blog-count',posts.length+t(' 篇文章',' articles'));
+    $('.post-list').classList.add('pp');
+    $('.post-list').innerHTML=posts.map(row).join('')||notice;
+    return;
+  }
+  const matches=posts.filter(p=>current?p!==current && (
+    current.related?.includes(p.id)||p.related?.includes(current.id)||
+    p.sections?.some(k=>current.sections?.includes(k))):p.sections?.includes(section));
+  if(current){
+    const text=$('.post-body')||$('main');
+    text.lang='zh-CN';
+    if(en) $('.content-kicker').insertAdjacentHTML('afterend','<p lang="en">'+esc(title(current))+' · Chinese original</p>');
+  }
+  if(section==='music'){
+    set('.station-label',t('声音档案 / 001','Audio archive / 001'));
+    set('.track-index',t('当前曲目','Now loaded'));
+    set('.key-hint',t('空格 播放或暂停　← → 快进或后退','Space Play / Pause · ← → Seek'));
+  }
+  const links='<div class="pp links">'+(current?(current.sections||[]).map(topic).join(''):'')+
+    (matches.length?heading('关联文章','Related articles')+matches.map(p=>link(p.file+version(p),title(p))).join(''):'')+'</div>';
+  const anchor=$('.back-link, .music-nav');
+  if(anchor) anchor.insertAdjacentHTML('beforebegin',links);
+  else $('main').insertAdjacentHTML('afterbegin',links);
+})();
