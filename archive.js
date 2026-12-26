@@ -1,6 +1,7 @@
 (() => {
   const $ = selector => document.querySelector(selector);
-  const path = location.pathname;
+  // Cloudflare Pages strips .html while GitHub Pages retains it.
+  const path = location.pathname.replace(/^(\/(?:page_[\w-]+|posts\/[\w-]+))\/?$/, '$1.html');
   const posts = [...(window.PEAKPARK_POSTS || [])].sort((a,b)=>b.date.localeCompare(a.date));
   const current = posts.find(p=>p.file===path);
   const section = path.match(/page_(\w+)\.html/)?.[1];
