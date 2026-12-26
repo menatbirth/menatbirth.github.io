@@ -26,6 +26,7 @@
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${pathData}"/></svg>
     </button>`;
   }
+  const station = $('#station');
   const home = $('#portal');
   const blog = link('/page_blog.html',t('全部文章','Articles'));
   const heading = (a,b)=>'<h2>'+t(a,b)+'</h2>';
@@ -49,6 +50,63 @@
     params.set('lang',lang);
     location.search=params.toString();
   };
+  if(station){
+    const bar=$('.pp.bar nav');
+    bar.innerHTML=link('/terminal.html',t('远程观测站','Remote observation station'))+' / PEAK 01';
+    const names={home:t('最近更新','Latest'),...labels,blog:t('全部文章','Articles'),about:t('关于','About')};
+    const dirs=Object.keys(names);
+    const directory=$('#directory'), panel=$('#readout');
+    const target=k=>k==='home'?'/overview.html':k==='blog'?'/page_blog.html':
+      ['lab','travel'].includes(k)?'/overview.html#'+k:k==='about'?'#about':'/page_'+k+'.html';
+    const records=k=>k==='home'||k==='blog'?posts:posts.filter(p=>p.sections?.includes(k));
+    directory.innerHTML=dirs.map(k=>link(target(k),names[k])).join('');
+    const items=Array.from(directory.querySelectorAll('a'));
+    let selected;
+    function show(i){
+      if(i===selected)return;
+      selected=i;
+      const k=dirs[i], list=records(k);
+      items.forEach((a,n)=>a.classList.toggle('selected',i===n));
+      const heading='<h2><span>'+names[k]+'</span><small>'+String(i+1).padStart(2,'0')+' / 09</small></h2>';
+      if(k==='about'){
+        panel.innerHTML=heading+'<p>'+t('这里记录我的硬件实验、用车经历、旅行和摄影。','Notes on my hardware experiments, cars, travel and photography.')+'</p>'+link('/terminal.html',t('旧版终端 →','Classic terminal →'));
+        return;
+      }
+      const lines=list.slice(0,6).map(p=>`<a class="logline" href="${esc(p.file+version(p))}"><time>${esc(p.date)}</time><span>${esc(title(p))}</span></a>`).join('');
+      const preview=k==='photo'?'<div class="strip"><img src="/images/photo1.jpg" alt=""><img src="/images/photo2.jpg" alt=""></div>':'';
+      panel.innerHTML=heading+preview+(lines||notice)+
+        (list.length===1?'<p>'+esc(en && list[0].en?.summary||list[0].summary)+'</p>':'')+
+        '<div class="open">'+link(target(k),t('进入','Open')+' '+names[k]+' →')+'</div>';
+    }
+    function sync(){
+      const k=location.hash.slice(1);
+      if(/^\d{4}$/.test(k)){location.replace('/overview.html#'+k);return;}
+      show(Math.max(0,dirs.indexOf(k)));
+    }
+    items.forEach((a,i)=>{
+      a.onpointerenter=e=>{if(e.pointerType==='mouse')show(i);};
+      a.onfocus=()=>{if(a.matches(':focus-visible'))show(i);};
+      a.onclick=e=>{if(dirs[i]==='about'||(matchMedia('(hover: none)').matches&&selected!==i)){
+        e.preventDefault();show(i);panel.scrollIntoView({block:'nearest'});
+      }};
+    });
+    window.addEventListener('keydown',e=>{
+      if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('button,input,textarea'))return;
+      if(['ArrowDown','ArrowUp'].includes(e.key)){
+        e.preventDefault();
+        const next=(selected+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+        show(next);items[next].focus();
+      }else if(e.key==='Enter'&&(!e.target.closest('a')||directory.contains(e.target))){
+        e.preventDefault();items[selected].click();
+      }
+    });
+    window.addEventListener('hashchange',sync);
+    sync();
+    $('#keys').textContent=t('↑ ↓ 选择　回车 打开','↑ ↓ SELECT   ENTER OPEN');
+    $('#signal').textContent=t('正在连接…','CONNECTING…');
+    setTimeout(()=>$('#signal').textContent=t('已连接','CONNECTED')+'  /  '+posts.length+t(' 篇记录',' RECORDS'),550);
+    return;
+  }
   function renderHome(){
     const key=location.hash.slice(1);
     const byTopic=k=>posts.filter(p=>p.sections?.includes(k));
