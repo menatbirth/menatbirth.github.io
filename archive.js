@@ -21,6 +21,11 @@
     ${p.cover?'<img loading="lazy" alt="" src="'+esc(p.cover+version(p))+'">':''}
     <span><time>${esc(p.date)}</time><strong>${esc(title(p))}</strong>
     ${esc(en && p.en?.summary || p.summary)}${en?'<small>Chinese original</small>':''}</span></a>`;
+  function themeButton(mode,label,pathData){
+    return `<button data-theme-choice="${mode}" title="${label}" aria-label="${label}">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${pathData}"/></svg>
+    </button>`;
+  }
   const home = $('#portal');
   const blog = link('/page_blog.html',t('全部文章','Articles'));
   const heading = (a,b)=>'<h2>'+t(a,b)+'</h2>';
@@ -28,7 +33,11 @@
   document.documentElement.lang=t('zh-CN','en');
   document.body.insertAdjacentHTML('afterbegin',`<header class="pp bar"><nav>
     ${link('/index.html','PEAKPARK')} · ${Object.keys(labels).map(topic).join('')} ${blog}</nav>
-    <div class="tools">${home?'<button data-theme-choice="light">'+t('浅色','Light')+'</button><button data-theme-choice="dark">'+t('深色','Dark')+'</button>':''}
+    <div class="tools">
+      <div class="pp-theme" role="group" aria-label="${t('显示主题','Theme')}">
+        ${themeButton('light',t('浅色','Light'),'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0')}
+        ${themeButton('dark',t('深色','Dark'),'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z')}
+      </div>
     <button id="pp-language">${t('English','简体中文')}</button></div></header>`);
   $('#pp-language').onclick=()=>{
     const lang=t('en','zh');
@@ -57,8 +66,6 @@
   }
   if(home){renderHome();window.addEventListener('hashchange',renderHome);return;}
   function set(selector,value){if($(selector)) $(selector).textContent=value;}
-  set('[data-theme-choice="light"]',t('浅色','Light'));
-  set('[data-theme-choice="dark"]',t('深色','Dark'));
   set('.back-link, .music-nav a',current?t('← 全部文章','← Articles'):t('← 首页','← Home'));
   set('.content-kicker','PEAKPARK / '+(labels[section]||t('文章','Articles')));
   if(section==='blog'){

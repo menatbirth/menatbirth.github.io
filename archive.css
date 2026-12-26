@@ -20,7 +20,14 @@
 .pp .cover{width:100%;aspect-ratio:4/3;object-fit:cover}
 .pp.links{margin:24px auto;text-align:left}
 .pp.links a{display:block;padding:6px 0;color:var(--accent)}
-body:has(.pp.bar) .theme-keys--floating{position:static;margin:10px 3%;justify-content:flex-end}
+body:has(.pp-theme) .theme-keys{display:none}
+.pp.bar .tools{flex-wrap:nowrap;gap:20px}
+.pp-theme{display:flex;border:1px solid var(--line);padding:2px}
+.pp-theme button{display:grid;place-items:center;width:36px;height:34px;border:0;padding:0}
+.pp-theme button:hover{background:var(--line)}
+.pp-theme button[aria-pressed=true]{background:var(--ink);color:var(--black)}
+.pp #pp-language{border:0;border-left:1px solid var(--line);padding:5px 0 5px 18px;min-height:36px}
+.pp .tools button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 body:has(.pp.bar) .content-shell{padding-top:24px}
 .photo-page:has(.pp.bar){background:var(--black)}
 @media(max-width:850px){.pp .grid{grid-template-columns:1fr}.pp .feed{grid-row:1}.pp aside a{display:inline-block;margin-right:14px}.pp .entry img{width:64px;height:56px}.pp .cover{max-width:240px;display:block}}
