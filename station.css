@@ -38,3 +38,6 @@ body.station{--rule:color-mix(in srgb,var(--ink) 22%,transparent);--sub:color-mi
 .sample small{display:block;margin-top:4px;line-height:1.6}
 .sample:hover b,.sample:focus-visible b{text-decoration:underline}
 #samples{line-height:1.8;margin:24px auto}
+
+#station a.strip{display:flex}
+#directory a:not(.selected):hover{text-decoration:underline}
