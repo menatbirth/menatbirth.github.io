@@ -104,46 +104,33 @@
       if(/^\d{4}$/.test(k)){location.replace('/overview.html#'+k);return;}
       if(k==='ticket'||k==='music')return show(dirs.indexOf('web'));
       if(['car','travel','lab'].includes(k)){location.replace('/overview.html#'+k);return;}
-      pinned=dirs.includes(k);show(Math.max(0,dirs.indexOf(k)));
-    }
-    let pinned=false, timer;
-    function choose(i){
-      clearTimeout(timer);
-      pinned=true;
-      show(i);
+      show(Math.max(0,dirs.indexOf(k)));
     }
     items.forEach((a,i)=>{
-      a.onpointerenter=e=>{
-        if(e.pointerType!=='mouse'||pinned)return;
-        clearTimeout(timer);
-        timer=setTimeout(()=>show(i),180);
-      };
-      a.onpointerleave=()=>clearTimeout(timer);
-      a.onfocus=()=>{if(a.matches(':focus-visible'))choose(i);};
+      a.onfocus=()=>{if(a.matches(':focus-visible'))show(i);};
       a.onclick=e=>{
         if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
         if(e.detail===0&&dirs[i]!=='about')return;
-        if(!pinned||selected!==i||dirs[i]==='about'){
+        if(selected!==i||dirs[i]==='about'){
           e.preventDefault();
-          choose(i);
+          show(i);
           history.replaceState(null,'','#'+dirs[i]);
         }
       };
     });
     window.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){pinned=false;clearTimeout(timer);return;}
       if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('button,input,textarea'))return;
       if(['ArrowDown','ArrowUp'].includes(e.key)){
         e.preventDefault();
         const next=(selected+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
-        choose(next);items[next].focus();
+        show(next);items[next].focus();
       }else if(e.key==='Enter'&&(!e.target.closest('a')||directory.contains(e.target))){
         e.preventDefault();items[selected].click();
       }
     });
     window.addEventListener('hashchange',sync);
     sync();
-    $('#keys').textContent=t('单击固定 · 再点进入 · Esc 恢复悬停','CLICK TO PIN · AGAIN TO OPEN · ESC TO UNPIN');
+    $('#keys').textContent=t('点击切换 · 再点进入　↑ ↓ 选择 · 回车打开','CLICK TO SELECT · AGAIN TO OPEN · ↑ ↓ / ENTER');
     $('#signal').textContent=t('正在连接…','CONNECTING…');
     setTimeout(()=>$('#signal').textContent=t('已连接','CONNECTED')+'  /  '+posts.length+t(' 篇记录',' RECORDS'),550);
     return;
