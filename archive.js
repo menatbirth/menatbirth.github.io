@@ -9,13 +9,22 @@
   let en = params.get('lang')==='en';
   try { if (!params.has('lang')) en = localStorage.getItem('pp-lang')==='en'; } catch {}
   const t = (zh,english)=>en?english:zh;
-  const labels = {car:t('汽车','Cars'),photo:t('影像','Photos'),lab:t('实验室','Lab'),
-    travel:t('旅行','Travel'),music:t('音乐','Music'),ticket:t('票据','Tickets')};
+  const labels = {car:t('汽车','Cars'),photo:t('影像','Photos'),lab:t('硬件','Hardware'),
+    travel:t('旅行','Travel'),music:t('音乐','Music')};
   const esc = value => String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;')
     .replaceAll('>','&gt;').replaceAll('"','&quot;');
   const version = p => '?v='+encodeURIComponent((p.updated||p.date).replaceAll('.',''));
   const link = (url,text)=>'<a href="'+esc(url)+'">'+esc(text)+'</a>';
-  const topic = key => link(['lab','travel'].includes(key)?'/index.html#'+key:'/page_'+key+'.html',labels[key]);
+  const topic = key => link('/overview.html#'+key,labels[key]||key);
+  const names={blog:t('文章','Blog'),photo:t('影像','Photos'),web:t('网页实验室','Web Lab'),about:t('关于','About')};
+  const target=k=>k==='about'?'/index.html#about':'/page_'+k+'.html';
+  const samples=[
+    ['ticket',t('落單編號 4292','Order No. 4292'),t('用一张热敏小票试验窄幅排版、虚线和大号数字。','A narrow receipt with dotted rules and oversized numerals.')],
+    ['terminal',t('初代观测站','Original station'),t('用字符画和键盘光标搭出最早的首页。','The original home page in ASCII art with keyboard navigation.')],
+    ['music',t('终端播放器','Audio terminal'),t('把播放控制放进命令行界面。','Playback controls in a command-line interface.')]
+  ];
+  const gallery=()=>'<p>'+t('这里用可以直接打开的网页，试试不同的排版、视觉风格和交互。','A collection of working pages exploring layout, visual style and interaction.')+'</p>'+
+    samples.map(([id,name,desc],i)=>'<a class="sample" href="'+(id==='terminal'?'/terminal.html':target(id))+'"><b>0'+(i+1)+'　'+name+' ↗</b><small>'+desc+'</small></a>').join('');
   const title = p => en && p.en?.title || p.title;
   const row = p => `<a class="entry" href="${esc(p.file+version(p))}">
     ${p.cover?'<img loading="lazy" alt="" src="'+esc(p.cover+version(p))+'">':''}
@@ -33,7 +42,7 @@
   const notice = window.PEAKPARK_POSTS?t('暂无记录','No records'):t('目录加载失败，请刷新','Archive unavailable. Reload to retry.');
   document.documentElement.lang=t('zh-CN','en');
   document.body.insertAdjacentHTML('afterbegin',`<header class="pp bar"><nav>
-    ${link('/index.html','PEAKPARK')} · ${Object.keys(labels).map(topic).join('')} ${blog}</nav>
+    ${link('/index.html','PEAKPARK')} · ${Object.keys(names).map(k=>link(target(k),names[k])).join('')}</nav>
     <div class="tools">
       <div class="pp-theme" role="group" aria-label="${t('显示主题','Theme')}">
         ${themeButton('light',t('浅色','Light'),'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0')}
@@ -53,12 +62,9 @@
   if(station){
     const bar=$('.pp.bar nav');
     bar.innerHTML=link('/terminal.html',t('远程观测站','Remote observation station'))+' / PEAK 01';
-    const names={home:t('最近更新','Latest'),...labels,blog:t('全部文章','Articles'),about:t('关于','About')};
     const dirs=Object.keys(names);
     const directory=$('#directory'), panel=$('#readout');
-    const target=k=>k==='home'?'/overview.html':k==='blog'?'/page_blog.html':
-      ['lab','travel'].includes(k)?'/overview.html#'+k:k==='about'?'#about':'/page_'+k+'.html';
-    const records=k=>k==='home'||k==='blog'?posts:posts.filter(p=>p.sections?.includes(k));
+    const records=k=>k==='blog'?posts:posts.filter(p=>p.sections?.includes(k));
     directory.innerHTML=dirs.map(k=>link(target(k),names[k])).join('');
     const items=Array.from(directory.querySelectorAll('a'));
     let selected;
@@ -67,7 +73,11 @@
       selected=i;
       const k=dirs[i], list=records(k);
       items.forEach((a,n)=>a.classList.toggle('selected',i===n));
-      const heading='<h2><span>'+names[k]+'</span><small>'+String(i+1).padStart(2,'0')+' / 09</small></h2>';
+      const heading='<h2><span>'+names[k]+'</span><small>'+String(i+1).padStart(2,'0')+' / 0'+dirs.length+'</small></h2>';
+      if(k==='web'){
+        panel.innerHTML=heading+gallery();
+        return;
+      }
       if(k==='about'){
         panel.innerHTML=heading+'<p>'+t('这里记录我的硬件实验、用车经历、旅行和摄影。','Notes on my hardware experiments, cars, travel and photography.')+'</p>'+link('/terminal.html',t('旧版终端 →','Classic terminal →'));
         return;
@@ -81,6 +91,8 @@
     function sync(){
       const k=location.hash.slice(1);
       if(/^\d{4}$/.test(k)){location.replace('/overview.html#'+k);return;}
+      if(k==='ticket'||k==='music')return show(dirs.indexOf('web'));
+      if(['car','travel','lab'].includes(k)){location.replace('/overview.html#'+k);return;}
       show(Math.max(0,dirs.indexOf(k)));
     }
     items.forEach((a,i)=>{
@@ -130,12 +142,28 @@
   function set(selector,value){if($(selector)) $(selector).textContent=value;}
   set('.back-link, .music-nav a',current?t('← 全部文章','← Articles'):t('← 首页','← Home'));
   set('.content-kicker','PEAKPARK / '+(labels[section]||t('文章','Articles')));
+  if(section==='web'){
+    document.title=names.web+' / Peakpark';
+    set('.content-kicker','PEAKPARK / '+names.web);
+    $('#samples').innerHTML=gallery();
+    return;
+  }
+  if(section==='ticket'||section==='music'){
+    const back=$('.back-link, .music-nav a');
+    back.href=target('web');
+    back.textContent='← '+names.web;
+    if(section==='ticket'){
+      set('.content-kicker','PEAKPARK / 001');
+      set('.order-label',t('落單編號','ORDER NUMBER'));
+      return;
+    }
+  }
   if(section==='blog'){
     const requested=posts.find(p=>p.id===params.get('p'));
     if(requested){location.replace(requested.file+version(requested));return;}
     set('.blog-count',posts.length+t(' 篇文章',' articles'));
     $('.post-list').classList.add('pp');
-    $('.post-list').innerHTML=posts.map(row).join('')||notice;
+    $('.post-list').innerHTML=(posts.map(row).join('')||notice)+link('/overview.html',t('按主题和年份浏览 →','Browse by topic and year →'));
     return;
   }
   const matches=posts.filter(p=>current?p!==current && (

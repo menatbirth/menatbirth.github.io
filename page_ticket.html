@@ -8,8 +8,14 @@
     <script src="theme.js?v=5"></script>
     <link rel="stylesheet" href="/archive.css">
     <script defer src="/posts.js"></script>
-    <script defer src="/archive.js"></script>
-  </head>
+    <script defer src="/archive.js?v=station2"></script>
+  <style>
+.ticket-page .content-shell{width:min(310px,88%);margin:10vh auto;padding:32px 24px 42px;background:#eeeadd;color:#26251f;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);mask:linear-gradient(#000 0 0) center/100% calc(100% - 12px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,transparent 0) top/12px 6px repeat-x,conic-gradient(from -45deg at bottom,#000 90deg,transparent 0) bottom/12px 6px repeat-x}
+.ticket-page .content-shell hr{border-top:1px dashed}
+.ticket-page .content-shell :is(.back-link,.content-kicker){color:inherit}
+.ticket-page .content-shell h1{font:700 76px/1 monospace}
+.ticket-page h1:after{content:"";display:block;margin:24px 12px 0;height:30px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 7px,#222 7px 11px,transparent 11px 14px)}
+</style></head>
   <body class="content-page ticket-page">
     <div class="theme-keys theme-keys--floating" role="group" aria-label="Display theme">
       <button class="theme-key" type="button" data-theme-choice="light" aria-pressed="false">LIGHT</button>
@@ -18,7 +24,7 @@
     <main class="content-shell">
       <p class="content-kicker">PEAKPARK / TICKET ARCHIVE</p>
       <hr />
-      <p>落單編號</p>
+      <p class="order-label">落單編號</p>
       <h1>4292</h1>
       <hr />
       <a class="back-link" href="/index.html">&lt; RETURN TO DIRECTORY &#128512;</a>

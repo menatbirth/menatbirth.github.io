@@ -67,7 +67,7 @@ window.PEAKPARK_POSTS = [
   },
   {
     id: "kl-39h",
-    sections: ["travel", "music", "ticket"],
+    sections: ["travel", "music"],
     en: {"title": "39 hours in Kuala Lumpur", "summary": "A whirlwind trip to Malaysia for Green Day."},
     title: "吉隆坡39小时",
     date: "2025.03.12",

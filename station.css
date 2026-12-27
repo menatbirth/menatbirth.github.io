@@ -26,7 +26,7 @@ body.station{--rule:color-mix(in srgb,var(--ink) 22%,transparent);--sub:color-mi
 .station .pp.bar .tools{gap:8px}
 #station .ascii-logo{font-size:2.85vw}
 .console-grid{display:block}
-#directory{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:20px}
+#directory{display:grid;grid-template-columns:repeat(2,1fr);margin-bottom:20px}
 #directory a{font-size:13px;letter-spacing:0;padding:10px 0}
 #directory a:before{width:1em}
 #station .logline{grid-template-columns:1fr;gap:3px}
@@ -34,3 +34,7 @@ body.station{--rule:color-mix(in srgb,var(--ink) 22%,transparent);--sub:color-mi
 #keys{display:none}
 #station .ascii-mountain{font-size:2.8vw}
 }
+#station .sample,#samples .sample{display:block;padding:14px 0;border-top:1px dotted var(--sub,currentColor);text-decoration:none}
+.sample small{display:block;margin-top:4px;line-height:1.6}
+.sample:hover b,.sample:focus-visible b{text-decoration:underline}
+#samples{line-height:1.8;margin:24px auto}
