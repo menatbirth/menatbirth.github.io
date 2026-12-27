@@ -193,15 +193,15 @@
   if(section==='photo'){
     const wall=$('.masonry');
     wall.innerHTML=photos.map((src,i)=>{
-      const source=posts.find(p=>p.cover && p.cover.slice(0,p.cover.lastIndexOf('/')+1)===src.slice(0,src.lastIndexOf('/')+1));
-      const name=source?title(source):names.photo;
-      return '<a class="photo-card" href="'+src+'"><img src="'+src+'" alt="'+esc(name)+' / 0'+(i+1)+'"><span class="photo-info">'+esc(name)+'</span></a>';
+      const name=names.photo;
+      return '<a class="photo-card" href="'+src+'"><img src="'+src+'" alt="'+esc(name)+' / 0'+(i+1)+'"></a>';
     }).join('');
     wall.querySelectorAll('img').forEach(img=>{
       const hide=()=>{img.parentElement.hidden=true;};
       img.onerror=hide;
       if(img.complete&&!img.naturalWidth)hide();
     });
+    return;
   }
   if(section==='music'){
     set('.station-label',t('声音档案 / 001','Audio archive / 001'));
